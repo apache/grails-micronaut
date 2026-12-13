@@ -19,7 +19,7 @@ ext {
     gradleBomDependencyVersions = [
             'asm.version'                   : '9.10.1',
             'gradle-spock.version'          : '2.4-groovy-4.0',
-            'grails-publish-plugin.version' : '1.0.0-RC2',
+            'grails-publish-plugin.version' : '1.0.0',
             'spring-boot.version'           : '4.1.1',
     ]
 
