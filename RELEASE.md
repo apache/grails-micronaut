@@ -173,8 +173,10 @@ The download location is scratch space, not the repository. The suite compares t
 and SVN files, imports the official Grails KEYS into a temporary GPG home, verifies the
 source signature and contents, and checks signatures and checksums for all four coordinates.
 It rejects SNAPSHOT references in POMs and module metadata and checks JAR licenses and SBOMs.
-It then runs RAT, builds and tests the extracted source with `--no-build-cache`, and compares
-every published checksum, including BOM metadata. Any failure exits nonzero.
+It then runs RAT, rebuilds the extracted source with `-PskipTests --no-build-cache`, and compares
+every published checksum, including BOM metadata. Any failure exits nonzero. The suite does not
+run the tests: the release workflow runs them before staging, and some need a Docker daemon
+that the verification container does not provide.
 
 The zip deliberately has no wrappers. Unlike core's multi-build `gradle-bootstrap` setup,
 this build can use an external `gradlew` on `PATH` (the container and verification workflow

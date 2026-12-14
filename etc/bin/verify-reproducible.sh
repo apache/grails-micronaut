@@ -35,7 +35,7 @@ fi
 cd "$source_dir"
 find . -depth \( -type f -o -type d \) -exec touch -d "@${SOURCE_DATE_EPOCH}" {} +
 find . -depth -type l -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} +
-"$GRADLE_CMD" -p "$source_dir" build :aggregateChecksums :aggregatePublishedArtifacts --rerun-tasks --no-build-cache --no-daemon
+"$GRADLE_CMD" -p "$source_dir" build :aggregateChecksums :aggregatePublishedArtifacts --rerun-tasks -PskipTests --no-build-cache --no-daemon
 mkdir -p "$results/second"
 "$scripts/generate-build-artifact-hashes.sh" "$source_dir" > "$results/rebuilt-jars.txt"
 find . -path ./etc -prune -o -type f \( -path '*/build/libs/*.jar' -o -path '*/build/publication-metadata/*' \) -exec cp -t "$results/second" -- {} +
