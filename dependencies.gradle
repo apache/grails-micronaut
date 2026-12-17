@@ -28,16 +28,23 @@ ext {
     ]
 
     micronautBomVersions = [
-            'asm.version'     : '9.11.1',
-            'groovy.version'  : '5.1.4',
-            'protobuf.version': '4.30.2',
-            'spock.version'   : '2.4-groovy-5.0',
+            'asm.version'         : '9.11.1',
+            'checker-qual.version': '4.2.3',
+            'graalvm.version'     : '25.2.4',
+            'groovy.version'      : '5.1.4',
+            'protobuf.version'    : '4.30.2',
+            'spock.version'       : '2.4-groovy-5.0',
     ]
 
     micronautBomDependencies = [
             'asm'          : "org.ow2.asm:asm:${micronautBomVersions['asm.version']}",
+            'asm-analysis' : "org.ow2.asm:asm-analysis:${micronautBomVersions['asm.version']}",
+            'asm-commons'  : "org.ow2.asm:asm-commons:${micronautBomVersions['asm.version']}",
+            'asm-tree'     : "org.ow2.asm:asm-tree:${micronautBomVersions['asm.version']}",
             'asm-util'     : "org.ow2.asm:asm-util:${micronautBomVersions['asm.version']}",
+            'checker-qual' : "org.checkerframework:checker-qual:${micronautBomVersions['checker-qual.version']}",
             'groovy'       : "org.apache.groovy:groovy:${micronautBomVersions['groovy.version']}",
+            'nativeimage'  : "org.graalvm.sdk:nativeimage:${micronautBomVersions['graalvm.version']}",
             'protobuf-java': "com.google.protobuf:protobuf-java:${micronautBomVersions['protobuf.version']}",
             'spock-core'   : "org.spockframework:spock-core:${micronautBomVersions['spock.version']}",
             'spock-spring' : "org.spockframework:spock-spring:${micronautBomVersions['spock.version']}",
