@@ -28,12 +28,6 @@ plugins {
 version = '0.1'
 group = 'micronaut.hibernate7'
 
-configurations.configureEach {
-    // The current Grails Hibernate 7 snapshot strictly pins Jandex 3.2.3 while
-    // Hibernate ORM 7.4.7 strictly requires 3.3.2. Prefer Hibernate's runtime requirement.
-    resolutionStrategy.force 'io.smallrye:jandex:3.3.2'
-}
-
 dependencies {
     implementation enforcedPlatform(project(':grails-hibernate7-micronaut-bom'))
 
