@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag to verify (e.g. v8.0.0)'
+        description: 'Release tag to verify (e.g. v8.1.0)'
         required: true
         type: string
 permissions: {}

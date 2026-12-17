@@ -18,7 +18,7 @@ limitations under the License.
 
 We are looking for a end user of grails-micronaut to help with maintenance.  Please reach out on https://lists.apache.org/list.html?dev@grails.apache.org
 
-[![CI](https://github.com/apache/grails-micronaut/actions/workflows/gradle.yml/badge.svg?branch=8.0.x)](https://github.com/apache/grails-micronaut/actions/workflows/gradle.yml)
+[![CI](https://github.com/apache/grails-micronaut/actions/workflows/gradle.yml/badge.svg?branch=8.1.x)](https://github.com/apache/grails-micronaut/actions/workflows/gradle.yml)
 
 This repository contains the Grails Micronaut plugin, its Micronaut-specific BOMs, and focused integration examples.
 

@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Already promoted release version (e.g. 8.0.0)'
+        description: 'Already promoted release version (e.g. 8.1.0)'
         required: true
         type: string
 permissions: {}

@@ -28,4 +28,4 @@ Please see the page of the [ASF Security Team](https://www.apache.org/security/)
 
 ## Threat Model
 
-This repository publishes the Grails Micronaut plugin and related BOMs. Vulnerability reports still go through the [ASF Security Team](https://www.apache.org/security/). The Grails framework threat model lives in [apache/grails-core](https://github.com/apache/grails-core/blob/8.0.x/THREAT_MODEL.md).
+This repository publishes the Grails Micronaut plugin and related BOMs. Vulnerability reports still go through the [ASF Security Team](https://www.apache.org/security/). The Grails framework threat model lives in [apache/grails-core](https://github.com/apache/grails-core/blob/8.1.x/THREAT_MODEL.md).
