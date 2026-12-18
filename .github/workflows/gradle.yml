@@ -44,7 +44,7 @@ jobs:
           cache-provider: basic
           develocity-access-key: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
       - name: Configure a release version
-        run: ./gradlew help -PprojectVersion=8.0.0 --stacktrace
+        run: ./gradlew help -PprojectVersion=8.1.0 --stacktrace
       - name: Validate dependency versions and production classpath
         run: ./gradlew validateDependencyVersions validateProductionClasspath --stacktrace
       - name: Build and test Grails Micronaut

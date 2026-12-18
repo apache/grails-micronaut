@@ -58,7 +58,7 @@ MAJOR.MINOR.PATCH[-MODIFIER]
 - **MAJOR / MINOR / PATCH** have the same meaning as grails-core.
 - **MODIFIER** is `-M<n>` (milestone), `-RC<n>` (release candidate), `-SNAPSHOT`, or omitted for a final release.
 
-Tags are `v` plus the version (`v8.0.0-M1`). The workflow strips the prefix
+Tags are `v` plus the version (`v8.1.0-M1`). The workflow strips the prefix
 and runs `apache/grails-github-actions/pre-release@asf`. That action commits
 `projectVersion=<version>` in `gradle.properties` and moves the tag to that commit.
 The staged artifacts and source zip come from this updated tag, not the original commit.
@@ -72,7 +72,7 @@ Milestones and RCs go through the same process as a final release.
 - The initial tag points at the code to release; pre-release adds the version commit. No SNAPSHOT dependencies; Apache
   [release policy](https://www.apache.org/legal/release-policy.html) forbids them.
 - `projectVersion` is this repository's version. Pre-release writes the release version
-  into the tagged commit. `grailsVersion` is the released Grails line (8.0.0) imported by the
+  into the tagged commit. `grailsVersion` is the released Grails line (8.1.0) imported by the
   BOMs and used by the Grails Gradle plugins. Do not point `grailsVersion` at a snapshot.
 - JDK is pinned in [`.sdkmanrc`](.sdkmanrc) (`25.0.3-librca`). CI and
   [`etc/bin/Dockerfile`](etc/bin/Dockerfile) must use the same Liberica patch.
@@ -107,7 +107,7 @@ Milestones and RCs go through the same process as a final release.
 ## 2. Cut the release
 
 1. Open <https://github.com/apache/grails-micronaut/releases> and **Draft a new release**.
-2. Tag `v<version>` (for example `v8.0.0-M1`) targeting `8.0.x` (or the maintenance branch).
+2. Tag `v<version>` (for example `v8.1.0-M1`) targeting `8.1.x` (or the maintenance branch).
 3. Generate release notes, then edit them.
 4. Check **Set as a pre-release** while the candidate is under vote, including a final version.
    Do not mark it latest until promotion succeeds.
@@ -166,7 +166,7 @@ curl, unzip, and the exact Liberica JDK and Gradle versions in `.sdkmanrc`:
 
 ```shell
 export PATH="$PWD:$PWD/etc/bin:$PATH"
-verify.sh v8.0.0 /tmp/grails-micronaut-verify
+verify.sh v8.1.0 /tmp/grails-micronaut-verify
 ```
 
 The download location is scratch space, not the repository. The suite compares the GitHub
@@ -192,7 +192,7 @@ gradle build rat --no-build-cache
 ```
 
 The individual `verify-*.sh` scripts can also be run separately. Use
-`reset-verify.sh v8.0.0 /tmp/grails-micronaut-verify` before retrying in the same scratch
+`reset-verify.sh v8.1.0 /tmp/grails-micronaut-verify` before retrying in the same scratch
 directory; it prompts before deleting the extracted tree and its verification results.
 Alternatively dispatch [Release - Verify Troubleshooting](.github/workflows/release-verify.yml)
 with the candidate tag. This workflow does not replace independent PMC verification.
@@ -260,8 +260,8 @@ After the vote passes:
    <https://repository.apache.org/#stagingRepositories>, or run:
 
    ```shell
-   .github/scripts/releaseJarFiles.sh grails-micronaut:8.0.0 <ASF_USER>
-   .github/scripts/releaseDistributions.sh v8.0.0 micronaut <ASF_USER>
+   .github/scripts/releaseJarFiles.sh grails-micronaut:8.1.0 <ASF_USER>
+   .github/scripts/releaseDistributions.sh v8.1.0 micronaut <ASF_USER>
    ```
 
    Both scripts prompt for personal ASF credentials and confirmation of the vote.
@@ -332,7 +332,7 @@ docker build -t grails-micronaut:testing -f etc/bin/Dockerfile .
 docker run -it --rm -v "$(pwd):/home/groovy/project" grails-micronaut:testing bash
 # inside the container:
 cd /home/groovy/grails-verify
-verify.sh v8.0.0 .
+verify.sh v8.1.0 .
 ```
 
 Anyone bumping the JDK in `.sdkmanrc` or `release.yml` must bump the Dockerfile `FROM`
