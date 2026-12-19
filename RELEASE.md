@@ -172,7 +172,10 @@ verify.sh v8.0.0 /tmp/grails-micronaut-verify
 The download location is scratch space, not the repository. The suite compares the GitHub
 and SVN files, imports the official Grails KEYS into a temporary GPG home, verifies the
 source signature and contents, and checks signatures and checksums for all four coordinates.
-It rejects SNAPSHOT references in POMs and module metadata and checks JAR licenses and SBOMs.
+It rejects SNAPSHOT references in POMs, module metadata and the plugin descriptor, and checks
+JAR licenses and SBOMs. The staged `grails-micronaut-<version>-plugin.xml` is not in the
+manifests, so the suite verifies its signature and requires it to match the JAR's
+`META-INF/grails-plugin.xml`.
 It then runs RAT, rebuilds the extracted source with `-PskipTests --no-build-cache`, and compares
 every published checksum, including BOM metadata. Any failure exits nonzero. The suite does not
 run the tests: the release workflow runs them before staging, and some need a Docker daemon
@@ -238,6 +241,10 @@ so the OS matches GitHub Actions.
 
 Non-javadoc JARs must contain `META-INF/LICENSE` and `META-INF/NOTICE`. POMs must not
 reference SNAPSHOT versions.
+
+The staged `grails-micronaut-<version>-plugin.xml` must be signed and identical to
+`META-INF/grails-plugin.xml` in `grails-micronaut-<version>.jar`. Its `grailsVersion` comes
+from `GrailsMicronautGrailsPlugin` and must name a released Grails version, never a SNAPSHOT.
 
 ## 5. Vote
 
