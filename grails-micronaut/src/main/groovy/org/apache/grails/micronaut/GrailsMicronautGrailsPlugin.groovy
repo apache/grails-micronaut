@@ -35,7 +35,7 @@ import grails.plugins.Plugin
 @GrailsCompileStatic
 class GrailsMicronautGrailsPlugin extends Plugin {
 
-    def grailsVersion = '8.0.0-SNAPSHOT > *'
+    def grailsVersion = '8.0.0 > *'
     def title = 'Grails Micronaut Plugin'
 
     private static final String PLUGIN_YML_SUFFIX = '-plugin.yml'
