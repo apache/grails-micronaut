@@ -83,4 +83,17 @@ for artifact in grails-micronaut grails-micronaut-bom grails-hibernate5-micronau
 done
 test "${seen[grails-micronaut-$version.jar]:-}" = 1
 diff -u <(awk '{print $1}' "$artifacts" | sort) <(awk '{print $1}' "$checksums" | sort)
-echo 'PASS: All four coordinates, signatures, checksums and JAR licenses verified'
+# The Grails plugin descriptor is also staged as grails-micronaut-<version>-plugin.xml. The
+# manifests leave it out because it is the JAR's META-INF/grails-plugin.xml, so require the
+# staged copy to be signed and identical to the entry in the JAR verified above.
+descriptor="grails-micronaut-$version-plugin.xml"
+url="$repo/org/apache/grails/grails-micronaut/$version/$descriptor"
+curl -fsSL -o "$descriptor" "$url"
+curl -fsSL -o "$descriptor.asc" "$url.asc"
+gpg --homedir "$gpg_home" --batch --verify "$descriptor.asc" "$descriptor"
+unzip -p "grails-micronaut-$version.jar" META-INF/grails-plugin.xml | cmp - "$descriptor"
+if grep -q SNAPSHOT "$descriptor"; then
+  echo "SNAPSHOT reference in $descriptor" >&2
+  exit 1
+fi
+echo 'PASS: All four coordinates, signatures, checksums, JAR licenses and the plugin descriptor verified'
